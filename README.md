@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Anshu Dev Studio
 
-## Getting Started
+An independent, founder-led development website for Anshu Kumari in Bengaluru, India. The site focuses on business websites and landing pages, custom web applications, and support or improvements for existing products.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Inquiry email configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The inquiry API sends email with Resend when all of the following production environment variables are configured:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `RESEND_API_KEY` — private Resend API key
+- `INQUIRY_TO_EMAIL` — address that receives project inquiries
+- `INQUIRY_FROM_EMAIL` — verified sender address for the Resend account
+- `NEXT_PUBLIC_SITE_URL` — real HTTPS production origin for canonical metadata and sitemap URLs
 
-## Learn More
+Without the email variables, the API returns a service-unavailable response. The form does not claim that an inquiry was sent. Do not commit `.env.local` or expose the API key to browser code.
 
-To learn more about Next.js, take a look at the following resources:
+## Content and pricing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Core services, pricing estimates, process steps, FAQs and commercial notes are centralized in `app/data.ts`. Starting prices are editable there. The pricing page explains assumptions, scope and exclusions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Projects page links to the portfolio supplied by the founder. It does not present unverified roles, client projects or outcomes. Add a case study only after its project details and images are confirmed.
 
-## Deploy on Vercel
+## Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configure the environment variables above on the hosting provider and set `NEXT_PUBLIC_SITE_URL` after the production domain is known. The sitemap includes the site routes only when that real origin is configured.
